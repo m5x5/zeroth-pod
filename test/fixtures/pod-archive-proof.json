@@ -1,0 +1,101 @@
+{
+  "about": "Test vectors for the proof of identity of Pod Archive: HMAC-SHA256(key, fields joined with \\n as UTF-8), in lowercase hex.",
+  "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "manifest": {
+    "body": "{\"documents\":[{\"path\":\".acl\",\"size\":3,\"sha256\":\"2344f08e51026cf9ab687357a588e941f1a861cfed58272911c2288a7ab1f52b\"},{\"path\":\"a%20b.ttl\",\"size\":0,\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}]}",
+    "sha256": "9dd3cdb2fa835418190f8dcd0337a2ebdce6273ac25b50cf1f72fee2543e0294"
+  },
+  "valid": [
+    {
+      "name": "hello",
+      "fields": [
+        "pod-archive/1",
+        "hello",
+        "47800",
+        "abababababababababababababababababababababababababababababababab"
+      ],
+      "proof": "083dcd9b47276e47d3bb9b021f0e06b1d221dbcdebdd6062d45e2d4ad9adaaa8"
+    },
+    {
+      "name": "hello on another port",
+      "fields": [
+        "pod-archive/1",
+        "hello",
+        "50123",
+        "abababababababababababababababababababababababababababababababab"
+      ],
+      "proof": "7ef1c358fdf02dab7a831453b092690365a07bf3078a42633827fc53060e4d57"
+    },
+    {
+      "name": "offer waiting",
+      "fields": [
+        "pod-archive/1",
+        "offer",
+        "47800",
+        "00112233445566778899aabbccddeeff",
+        "waiting",
+        "https://a.example/me/notes/",
+        "abababababababababababababababababababababababababababababababab"
+      ],
+      "proof": "4a8e82032bef787a36abdfed94f4f5aca4cbe4ded9224a997a440c4ea648052e"
+    },
+    {
+      "name": "offer accepted",
+      "fields": [
+        "pod-archive/1",
+        "offer",
+        "47800",
+        "00112233445566778899aabbccddeeff",
+        "accepted",
+        "https://a.example/me/notes/",
+        "abababababababababababababababababababababababababababababababab"
+      ],
+      "proof": "01ffc5d261a73039a757ab49b4a9709fc893e8e058faa14c165bfc34609cfc21"
+    },
+    {
+      "name": "offer, address outside ASCII",
+      "fields": [
+        "pod-archive/1",
+        "offer",
+        "47800",
+        "00112233445566778899aabbccddeeff",
+        "accepted",
+        "https://a.example/me/Grüße/",
+        "abababababababababababababababababababababababababababababababab"
+      ],
+      "proof": "2c9fa97240644430b467cc097771e4aa1d0e83f8f467795afb52d45a2133c20f"
+    },
+    {
+      "name": "out",
+      "fields": [
+        "pod-archive/1",
+        "out",
+        "47800",
+        "00112233445566778899aabbccddeeff",
+        "9dd3cdb2fa835418190f8dcd0337a2ebdce6273ac25b50cf1f72fee2543e0294",
+        "abababababababababababababababababababababababababababababababab"
+      ],
+      "proof": "00c40ba90f75f5363cda76ce08efe4e6df0a7a3213341476c1e78c3cb3c05c37"
+    }
+  ],
+  "refused": [
+    {
+      "name": "line feed in a field",
+      "fields": [
+        "pod-archive/1",
+        "hello",
+        "47800\n",
+        "abababababababababababababababababababababababababababababababab"
+      ]
+    },
+    {
+      "name": "carriage return in a field",
+      "fields": [
+        "pod-archive/1",
+        "hello",
+        "47800",
+        "abababababababababababababababababababababababababababababababab\r"
+      ]
+    }
+  ]
+}

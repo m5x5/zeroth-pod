@@ -1,0 +1,36 @@
+{
+  "name": "zeroth-pod",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "A Solid pod in the browser (sparq-lws-wasm) persisted as plain files in OPFS or a local folder, with pod export, migration to other pods, and CRDT folder sync.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "vite build && playwright test",
+    "wasm": "node scripts/build-wasm.mjs",
+    "zpod": "node cli/zpod.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@inrupt/solid-client-authn-browser": "^5.0.3",
+    "@inrupt/solid-client-authn-node": "^5.0.3",
+    "lucide-preact": "^1.94.0",
+    "n3": "^2.13.12",
+    "preact": "^11.3.0",
+    "rdf-canonize": "^5.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@preact/preset-vite": "^2.10.6",
+    "@solid/community-server": "^7.3.1",
+    "@types/n3": "^1.26.6",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

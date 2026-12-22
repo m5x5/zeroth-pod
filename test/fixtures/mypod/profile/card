@@ -1,0 +1,4 @@
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix sp: <http://www.w3.org/ns/pim/space#>.
+<> a foaf:PersonalProfileDocument; foaf:primaryTopic <#me>.
+<#me> a foaf:Person; foaf:name "Jane Local"; sp:storage </>; sp:preferencesFile </settings/prefs.ttl>.

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.zeroth-tmp*
+.env*
+*.key
+*.log
+.DS_Store

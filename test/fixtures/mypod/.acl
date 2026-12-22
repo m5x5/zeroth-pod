@@ -1,0 +1,3 @@
+# Root ACL in the style of the old Data Kitchen myPod (root-relative references).
+@prefix acl: <http://www.w3.org/ns/auth/acl#>.
+<#owner> a acl:Authorization; acl:agent <./profile/card#me>; acl:accessTo </>; acl:default </>; acl:mode acl:Read, acl:Write, acl:Control.
