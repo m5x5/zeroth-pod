@@ -1,5 +1,12 @@
 # Zeroth Pod
 
+<a href="https://0rwx.com/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/AI-X-dark.svg">
+    <img src="docs/AI-X-light.svg" alt="AI:X, made by AI (0rwx label)" width="72" height="72">
+  </picture>
+</a>
+
 A complete Solid pod inside a browser tab, for people who don't have a pod yet. Its data is ordinary
 files, it can be moved to any other Solid server, and folders can stay in sync with other pods.
 
